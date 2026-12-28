@@ -754,7 +754,7 @@ var n=0,iv=setInterval(function(){if(run()||++n>40)clearInterval(iv)},250)})()}c
 /* SAGA categoria Bebe: sin recuadro de upsell; colores actualizados */
 try{(function(){function run(){var ok=false;if(/^\/bebe(\/|$)/.test(location.pathname)){var u=document.querySelector('#sgc .sgc-up');if(u){u.style.display='none';ok=true}}
 [].forEach.call(document.querySelectorAll('.sgc-nota2'),function(p){if(p.textContent.indexOf('7 colores de tapa')>-1)p.textContent=p.textContent.replace('7 colores de tapa','4 colores de tapa')});
-[].forEach.call(document.querySelectorAll('.sgf-r'),function(p){if(p.textContent.indexOf('hay 7 colores')>-1)p.innerHTML=p.innerHTML.replace(/S\u00ed, hay <b>7 colores<\/b>: beige, verde, violeta, celeste, mostaza, gris y bord\u00f3\./,'S\u00ed, hoy hay <b>4 colores</b>: beige, gris, mostaza y bord\u00f3.')});return ok}
+[].forEach.call(document.querySelectorAll('.sgf-r'),function(p){if(p.textContent.indexOf('hay 7 colores')>-1)p.innerHTML=p.innerHTML.replace(/S\u00ed, hay <b>7 colores<\/b>: beige, verde, violeta, celeste, mostaza, gris y bord\u00f3\./,'S\u00ed, hoy hay <b>4 colores</b>: beige, gris, verde y bord\u00f3.')});return ok}
 var n=0,iv=setInterval(function(){if(run()||++n>40)clearInterval(iv)},250)})()}catch(e){console.error('saga bebe cat',e)}
 
 /* SAGA ficha Hola Mundo: bloque "Sumale a tu libro" (agregados segun la version) */
