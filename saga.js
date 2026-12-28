@@ -1013,3 +1013,14 @@ if(!poner()){
 })();
 
 }catch(e){}
+
+/* SAGA colores de tapa: tonos reales de las telas en el selector, con trama de lienzo (dic 2026).
+   Tienda Nube pinta "Verde" #00DC00 y "Bordó" #800000 por su paleta generica. */
+try{(function(){
+if(document.getElementById('sg-telas'))return;
+var T={'Beige':'#CCC0AE','Gris':'#8D8D8B','Verde':'#517258','Bordó':'#8D3D3D'};
+var W='repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 1px,rgba(0,0,0,.06) 1px 2px),repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,rgba(0,0,0,.05) 1px 2px)';
+var s=document.createElement('style');s.id='sg-telas';
+s.textContent=Object.keys(T).map(function(k){return '.btn-variant-content[data-name="'+k+'"]{background:'+W+','+T[k]+'!important}'}).join('');
+document.head.appendChild(s);
+})()}catch(e){console.error('saga telas',e)}
