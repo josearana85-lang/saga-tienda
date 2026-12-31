@@ -1065,7 +1065,11 @@ function poner(){
   +'@media(max-width:767px){#saga-ff .sff-in{grid-template-columns:1fr}#saga-ff .sff-im{min-height:290px}#saga-ff .sff-tx{padding:28px 24px 32px;gap:14px}#saga-ff h2{font-size:34px}#saga-ff a.sff-bt{width:100%}}';
   document.head.appendChild(s);
   var d=document.createElement('section');d.id='saga-ff';d.setAttribute('aria-label','Fotolibros');
-  d.innerHTML='<div class="sff-in"><a class="sff-im" href="'+P+'?desde=ficha" tabindex="-1" aria-hidden="true"></a><div class="sff-tx"><h2>Tambi\u00e9n hacemos <em>fotolibros</em></h2><p>Tus vacaciones, un cumplea\u00f1os, un regalo para una amiga. Vos eleg\u00eds las fotos, nosotros lo armamos.</p><p class="sff-ch">Tapa entelada, con lo que quieras grabado en dorado. <span class="sff-pr" style="display:none"></span></p><a class="sff-bt" href="'+P+'?desde=ficha">Ver fotolibros</a></div></div>';
+  /* en las fichas del album el texto marca la diferencia entre los dos productos */
+  var AL=/^\/productos\/album-personalizado/.test(location.pathname);
+  var TT=AL?'\u00bfPrefer\u00eds que lo armemos <em>nosotros?</em>':'Tambi\u00e9n hacemos <em>fotolibros</em>';
+  var TX=AL?'En el \u00e1lbum peg\u00e1s las fotos vos. En el fotolibro nos las mand\u00e1s y te llega impreso, con el dise\u00f1o listo.':'Tus vacaciones, un cumplea\u00f1os, un regalo para una amiga. Vos eleg\u00eds las fotos, nosotros lo armamos.';
+  d.innerHTML='<div class="sff-in"><a class="sff-im" href="'+P+'?desde='+(AL?'album':'ficha')+'" tabindex="-1" aria-hidden="true"></a><div class="sff-tx"><h2>'+TT+'</h2><p>'+TX+'</p><p class="sff-ch">Tapa entelada, con lo que quieras grabado en dorado. <span class="sff-pr" style="display:none"></span></p><a class="sff-bt" href="'+P+'?desde='+(AL?'album':'ficha')+'">Ver fotolibros</a></div></div>';
   sp.parentNode.insertBefore(d,sp.nextSibling);
   function carga(){d.querySelector('.sff-im').style.backgroundImage='url("'+IM+'")';precio(d.querySelector('.sff-pr'))}
   if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();carga()}},{rootMargin:'600px'});o.observe(d)}else carga();
