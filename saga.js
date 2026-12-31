@@ -36,7 +36,7 @@ album:{intro:"Para preservar tus mejores fotos",products:[
 {name:"\u00c1lbum Personalizado + 24 fotos 10x10",price:"$148.000",desc:"El \u00e1lbum personalizado con grabado + 24 fotos impresas en formato 10x10 listas para pegar. \u00a1La soluci\u00f3n completa!",url:"https://www.sagalifestories.com/productos/album-personalizado-24-fotos-10x10-4xh6n/",badge:"\u00c1lbum + fotos",alt:true}
 ]},
 fotolibro:{intro:"Para que tus fotos no queden en el celular",single:true,products:[
-{name:"Fotolibro con grabado personalizado",price:"Desde $223.000",desc:"Vos elegís las fotos y nosotros armamos el diseño. Tapa entelada con lo que quieras grabado en dorado, de 40 a 80 páginas, A4 vertical o apaisado.",url:"https://www.sagalifestories.com/productos/fotolibro-entelado-1omqd/",badge:"Nuevo"}
+{name:"Fotolibro con grabado personalizado",price:"Desde $126.000 por transferencia",desc:"Vos elegís las fotos y nosotros armamos el diseño. Tapa entelada con lo que quieras grabado en dorado, de 40 a 80 páginas, A4 vertical o apaisado.",url:"https://www.sagalifestories.com/productos/fotolibro-entelado-1omqd/",badge:"Nuevo"}
 ]},
 fotos:{intro:"Imprim\u00ed tus fotos favoritas",single:true,products:[
 {name:"Impresi\u00f3n de fotos",price:"Desde $38.000",desc:"Eleg\u00ed entre distintos formatos y cantidades. Papel fotogr\u00e1fico premium.",url:"https://www.sagalifestories.com/fotos/",badge:"Ver todos los formatos",cat:true}
@@ -652,10 +652,27 @@ try{
 (function(){var A='95,98,148,151,190,193,145,148,174,177,232,235,153,156,71.25,68.6,111,105.7,142.5,135.1,108.75,103.6,100,120'.split(','),M={},F=function(x){return String(Math.round(x*1e3)).replace(/\B(?=(\d{3})+$)/g,'.')},V=new WeakMap,H=new WeakMap,N=/\$(\s?)(\d+\.\d{3})/g,S=/\$\s?(95|190|145|174|232|71|111|142|108|100)\.[0257]{3}/,P=/El (libro|Álbum) solo, a \$\s?9[58]\.000, no llega por poco\./,Q=/(Sale \$\s?116\.000), así que el envío te queda gratis\./,t;for(var i=0;i<24;i+=2)M[F(A[i])]=F(A[i+1]);function g(e){return/(^|\s)sg[a-z]*-/.test(e.getAttribute('class'))}function r(e){var x;for(;e&&e!=document.body;e=e.parentElement)if(g(e))x=e;return x}function n(R,s){var w=document.createTreeWalker(R,4),x,v;while(x=w.nextNode()){if(H.get(x)===x.nodeValue)continue;v=x.nodeValue.replace(P,function(a,b){return b=='libro'?'El libro con el Pack Embarazo o el Pack de 10 hojas, también.':'El Álbum con un Pack de 10 hojas o fotos impresas, también.'}).replace(Q,'$1.').replace(/\b25% (OFF|off|de descuento)/g,'30% $1');if(s)v=v.replace(N,function(a,p,k){return M[k]?'$'+p+M[k]:a});if(v!=x.nodeValue)x.nodeValue=v;H.set(x,v)}}function c(){try{[].forEach.call(document.querySelectorAll('[class*=sg]'),function(e){if(g(e)&&r(e)==e){var s=V.get(e)||S.test(e.textContent);if(s)V.set(e,1);n(e,s)}})}catch(z){}}function o(){c();new MutationObserver(function(){clearTimeout(t);t=setTimeout(c,60)}).observe(document.body,{childList:1,subtree:1,characterData:1})}document.body?o():addEventListener('DOMContentLoaded',o)})()
 }catch(e){console.error("saga bloque 13",e)}
 
+/* SAGA precio "desde" del fotolibro por transferencia: se lee de su ficha, asi nunca queda viejo */
+try{(function(){var P='/productos/fotolibro-entelado-1omqd/',cola=null;
+window.__sgFotoPrecio=function(cb){
+  var g=null;try{g=sessionStorage.getItem('sgFotoPrecio')}catch(e){}
+  if(g)return cb(g);
+  if(cola)return cola.push(cb);
+  cola=[cb];
+  fetch(P).then(function(r){return r.ok?r.text():''}).then(function(h){
+    var n=new DOMParser().parseFromString(h,'text/html').getElementById('single-product');
+    var v=n?JSON.parse(n.getAttribute('data-variants')||'[]'):[],m=null;
+    v.forEach(function(x){if(x.price_number>0&&x.price_with_payment_discount_short&&(!m||x.price_number<m.price_number))m=x});
+    var c=cola;cola=null;if(!m)return;
+    try{sessionStorage.setItem('sgFotoPrecio',m.price_with_payment_discount_short)}catch(e){}
+    c.forEach(function(f){f(m.price_with_payment_discount_short)});
+  }).catch(function(){cola=null});
+}})()}catch(e){console.error('saga precio fotolibro',e)}
+
 /* SAGA fotolibro: desplegable del menu y portada de la categoria */
 try{
 (function(){var P='/productos/fotolibro-entelado-1omqd/',IM='//acdn-us.mitiendanube.com/stores/414/455/products/family-album-with-golden-rabbit-3999d31dd6deb594d117952890851157-';
-function menu(){var a=[].find.call(document.querySelectorAll('.js-desktop-nav-item>a'),function(x){return/fotolibro/.test(x.pathname)});if(!a)return 0;var li=a.parentElement;if(li.querySelector('.sg-mega'))return 1;li.classList.add('sg-has-mega');var m=document.createElement('div');m.className='sg-mega';m.innerHTML='<div class="sgm-intro">Vos elegís las fotos y nosotros armamos el diseño. Tapa entelada con lo que quieras grabado en dorado.</div><a class="sgm-it" href="'+P+'"><div class="sgm-th"><img src="'+IM+'480-0.webp" alt="" loading="lazy"></div><div><div class="sgm-nm">Fotolibro con grabado</div><div class="sgm-dt">Desde <b>$223.000</b> · 40 a 80 páginas</div></div></a><a class="sgm-pie" href="'+P+'#como-funciona">Ver cómo funciona<span>→</span></a>';li.appendChild(m);m.style.left=Math.round((li.offsetWidth-400)/2)+'px';return 1}
+function menu(){var a=[].find.call(document.querySelectorAll('.js-desktop-nav-item>a'),function(x){return/fotolibro/.test(x.pathname)});if(!a)return 0;var li=a.parentElement;if(li.querySelector('.sg-mega'))return 1;li.classList.add('sg-has-mega');var m=document.createElement('div');m.className='sg-mega';m.innerHTML='<div class="sgm-intro">Vos elegís las fotos y nosotros armamos el diseño. Tapa entelada con lo que quieras grabado en dorado.</div><a class="sgm-it" href="'+P+'"><div class="sgm-th"><img src="'+IM+'480-0.webp" alt="" loading="lazy"></div><div><div class="sgm-nm">Fotolibro con grabado</div><div class="sgm-dt">Desde <strong class="sgfp" style="font-weight:600">$126.000</strong> por transferencia<br>40 a 80 páginas</div></div></a><a class="sgm-pie" href="'+P+'#como-funciona">Ver cómo funciona<span>→</span></a>';li.appendChild(m);window.__sgFotoPrecio&&window.__sgFotoPrecio(function(t){m.querySelector('.sgfp').textContent=t});m.style.left=Math.round((li.offsetWidth-400)/2)+'px';return 1}
 function go(){var n=0,t=setInterval(function(){if(menu()||++n>40)clearInterval(t)},250)}document.readyState=='loading'?document.addEventListener('DOMContentLoaded',go):go()})()
 }catch(e){console.error("saga bloque 14",e)}
 
@@ -693,9 +710,11 @@ try{
 var VERS={
  '30 hojas':{n:'Hola Mundo (30 hojas)',s:'El libro con el nombre grabado en la tapa'},
  'FULL':{n:'Hola Mundo FULL (50 hojas)',s:'Incluye Pack Embarazo y 10 hojas lisas',bd:'El más elegido',def:1},
- 'FULL + 24 fotos':{n:'Hola Mundo FULL + 24 fotos',s:'Todo lo del FULL, más 24 fotos 10x10 impresas'}
+ 'FULL + 24 fotos':{n:'Hola Mundo FULL + 24 fotos',s:'Todo lo del FULL, más 24 fotos 10x10 impresas'},
+ '30 hojas lisas':{n:'Álbum (30 hojas lisas)',s:'Para pegar tus fotos y escribir lo que quieras',def:1},
+ '30 hojas + 24 fotos':{n:'Álbum + 24 fotos impresas',s:'Las mismas 30 hojas lisas, más 24 fotos 10x10 en papel fotográfico',cu:1}
 };
-var ORDEN=['30 hojas','FULL','FULL + 24 fotos'],ENVIO=120000,TRANSF=0.7;
+var ORDEN=['30 hojas','FULL','FULL + 24 fotos','30 hojas lisas','30 hojas + 24 fotos'],ENVIO=120000,TRANSF=0.7;
 function money(n){return '$'+Math.round(n).toLocaleString('es-AR')}
 function run(){
  var sp=document.getElementById('single-product');if(!sp||document.getElementById('sgv'))return;
@@ -725,6 +744,7 @@ function run(){
    var c=VERS[o],v=pick(o)||{},p=v.price_number||0,l=v.compare_at_price_number||0,tags=[];
    if(l>p)tags.push('<span class="sgv-tag">Ahorrás '+money(l-p)+'</span>');
    if(p>=ENVIO)tags.push('<span class="sgv-tag g">Envío gratis</span>');
+   if(c.cu&&p>=140000)tags.push('<span class="sgv-tag">Hasta 12 cuotas sin interés</span>');
    return '<div class="sgv-o'+(o===on?' on':'')+'" data-v="'+o+'">'+'<span class="sgv-r"></span><div class="sgv-b">'+(c.bd?'<span class="sgv-bd">'+c.bd+'</span>':'')+'<div class="sgv-n">'+c.n+'</div><div class="sgv-s">'+c.s+'</div>'+(tags.length?'<div class="sgv-tags">'+tags.join('')+'</div>':'')+'</div><div class="sgv-p">'+(l>p?'<div class="sgv-ls">'+money(l)+'</div>':'')+'<div class="sgv-pr">'+money(p)+'</div><div class="sgv-tr">'+money(p*TRANSF)+' transf.</div></div></div>'}).join('')}
  function choose(o){
   if(sel.value===o)return;
@@ -742,7 +762,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run
 }catch(e){console.error("saga sgv",e)}
 
 /* SAGA links a fichas viejas del Hola Mundo -> ficha unificada */
-try{(function(){var N='/productos/combo-hola-mundo-edicion-full-1og7j/',M={'hola-mundo-beige-personalizado':N+'?variant=1646632302','combo-hola-mundo-edicion-full-con-fotos-m46zt':N+'?variant=1646632309'};function fix(r){(r||document).querySelectorAll('a[href*="/productos/"]').forEach(function(a){for(var k in M){if(a.getAttribute('href').indexOf('/productos/'+k)>-1){a.setAttribute('href',M[k]);break}}})}function go(){fix();new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.querySelectorAll)fix(n)})})}).observe(document.body,{childList:true,subtree:true})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})()}catch(e){console.error('saga links',e)}
+try{(function(){var N='/productos/combo-hola-mundo-edicion-full-1og7j/',M={'hola-mundo-beige-personalizado':N+'?variant=1646632302','combo-hola-mundo-edicion-full-con-fotos-m46zt':N+'?variant=1646632309','album-personalizado-24-fotos':'/productos/album-personalizado/?variant=1669172976'};function fix(r){(r||document).querySelectorAll('a[href*="/productos/"]').forEach(function(a){for(var k in M){if(a.getAttribute('href').indexOf('/productos/'+k)>-1){a.setAttribute('href',M[k]);break}}})}function go(){fix();new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.querySelectorAll)fix(n)})})}).observe(document.body,{childList:true,subtree:true})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})()}catch(e){console.error('saga links',e)}
 
 /* SAGA menu Bebe: Libro Hola Mundo, lona y cuadro */
 try{(function(){var C='https://acdn-us.mitiendanube.com/stores/414/455/products/',I=[
@@ -763,7 +783,7 @@ try{(function(){
 var P={emb:{id:79706593,n:'Pack Embarazo',s:'Hojas para la dulce espera, semana a semana',p:45000},
 hoj:{id:61732119,n:'10 hojas lisas',s:'Para intercalar donde quieras',p:34000},
 fot:{id:55135863,n:'24 fotos 10x10 impresas',s:'Listas para pegar, papel fotográfico',p:58000}};
-var POR={'30 hojas':['emb','hoj','fot'],'FULL':['hoj','fot'],'FULL + 24 fotos':['hoj','fot']};
+var POR={'30 hojas':['emb','hoj','fot'],'FULL':['hoj','fot'],'FULL + 24 fotos':['hoj','fot'],'30 hojas lisas':['hoj'],'30 hojas + 24 fotos':['hoj','fot']};
 var TRANSF=0.7;
 function money(n){return '$'+Math.round(n).toLocaleString('es-AR')}
 function run(){
@@ -788,7 +808,7 @@ function run(){
   var tip='';
   if(ver==='30 hojas'&&chk.emb&&chk.hoj){var d=base+P.emb.p+P.hoj.p-price('FULL');if(d>0)tip='Con el FULL te sale '+money(d)+' menos, con lo mismo.<button type="button" data-go="FULL" data-off="emb,hoj">Cambiar al FULL</button>'}
   if(ver==='FULL'&&chk.fot){var d2=base+P.fot.p-price('FULL + 24 fotos');if(d2>0)tip='Con FULL + 24 fotos ahorrás '+money(d2)+'.<button type="button" data-go="FULL + 24 fotos" data-off="fot">Cambiar</button>'}
-  box.innerHTML='<div class="sga-t">Sumale a tu libro</div>'+list.map(function(k){var x=P[k],nm=(k==='fot'&&ver==='FULL + 24 fotos')?'24 fotos 10x10 más':x.n;return '<label><input type="checkbox" data-k="'+k+'"'+(chk[k]?' checked':'')+'><span class="sga-b"><span class="sga-n">'+nm+'</span><br><span class="sga-s">'+x.s+'</span></span><span class="sga-p">+'+money(x.p)+'</span></label>'}).join('')+(tip?'<div class="sga-tip"><span>'+tip.replace(/<button[\s\S]*$/,'')+'</span>'+tip.slice(tip.indexOf('<button'))+'</div>':'')+(add?'<div class="sga-tot"><span style="color:#313131;font-size:14px;text-align:left">Total con agregados</span><div><b>'+money(base+add)+'</b><span>'+money((base+add)*TRANSF)+' por transferencia</span></div></div>':'');
+  box.innerHTML='<div class="sga-t">Sumale a tu '+(/^30 hojas (lisas|\+)/.test(ver)?'álbum':'libro')+'</div>'+list.map(function(k){var x=P[k],nm=(k==='fot'&&/24 fotos$/.test(ver))?'24 fotos 10x10 más':x.n;return '<label><input type="checkbox" data-k="'+k+'"'+(chk[k]?' checked':'')+'><span class="sga-b"><span class="sga-n">'+nm+'</span><br><span class="sga-s">'+x.s+'</span></span><span class="sga-p">+'+money(x.p)+'</span></label>'}).join('')+(tip?'<div class="sga-tip"><span>'+tip.replace(/<button[\s\S]*$/,'')+'</span>'+tip.slice(tip.indexOf('<button'))+'</div>':'')+(add?'<div class="sga-tot"><span style="color:#313131;font-size:14px;text-align:left">Total con agregados</span><div><b>'+money(base+add)+'</b><span>'+money((base+add)*TRANSF)+' por transferencia</span></div></div>':'');
  }
  box.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(k){chk[k]=e.target.checked;draw()}});
  box.addEventListener('click',function(e){var b=e.target.closest('button[data-go]');if(!b)return;(b.getAttribute('data-off')||'').split(',').forEach(function(k){delete chk[k]});var c=document.querySelector('#sgv .sgv-o[data-v="'+b.getAttribute('data-go')+'"]');if(c)c.click();setTimeout(draw,120)});
@@ -1032,19 +1052,7 @@ try{(function(){
 var P='/productos/fotolibro-entelado-1omqd/';
 if(!/^\/productos\/[^\/]+\/?$/.test(location.pathname)||/fotolibro/.test(location.pathname))return;
 var IM='https://acdn-us.mitiendanube.com/stores/414/455/products/family-album-with-golden-rabbit-3999d31dd6deb594d117952890851157-1024-1024.webp';
-function precio(el){
-  function pinta(t){if(t){el.textContent='Desde '+t+' por transferencia';el.style.display=''}}
-  var g=null;try{g=sessionStorage.getItem('sgFotoPrecio')}catch(e){}
-  if(g)return pinta(g);
-  fetch(P).then(function(r){return r.ok?r.text():''}).then(function(h){
-    var n=new DOMParser().parseFromString(h,'text/html').getElementById('single-product');
-    var v=n?JSON.parse(n.getAttribute('data-variants')||'[]'):[],m=null;
-    v.forEach(function(x){if(x.price_number>0&&x.price_with_payment_discount_short&&(!m||x.price_number<m.price_number))m=x});
-    if(!m)return;
-    try{sessionStorage.setItem('sgFotoPrecio',m.price_with_payment_discount_short)}catch(e){}
-    pinta(m.price_with_payment_discount_short);
-  }).catch(function(){});
-}
+function precio(el){window.__sgFotoPrecio&&window.__sgFotoPrecio(function(t){el.textContent='Desde '+t+' por transferencia';el.style.display=''})}
 function poner(){
   if(document.getElementById('saga-ff'))return;
   var sp=document.getElementById('single-product');if(!sp)return;
@@ -1076,3 +1084,7 @@ function poner(){
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',poner):poner();
 })()}catch(e){console.error('saga franja fotolibro',e)}
+
+/* SAGA menu Album: va directo a la ficha unificada (la categoria /album/ sigue existiendo) */
+try{(function(){function fix(){document.querySelectorAll('header a[href],#nav-hamburger a[href],.js-desktop-nav-item>a').forEach(function(a){if(/^\/album\/?$/.test(a.pathname)&&/lbum\s*$/i.test(a.textContent))a.setAttribute('href','/productos/album-personalizado/')})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fix):fix()})()}catch(e){console.error('saga menu album',e)}
