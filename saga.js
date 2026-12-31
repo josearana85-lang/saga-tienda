@@ -574,7 +574,7 @@ css.id='sg-barra';
 css.textContent=
  '.sg-mq{display:none!important}'
 +'#saga-mq{background:#2E2B28;color:#fff;overflow:hidden;padding:12px 0;white-space:nowrap;position:relative;font-family:Outfit,sans-serif}'
-+'#saga-mq .sgm-track{display:inline-flex;align-items:center;animation:sgmv 60s linear infinite;will-change:transform}'
++'#saga-mq .sgm-track{display:inline-flex;align-items:center;animation:sgmv 71s linear infinite;will-change:transform}'
 +'#saga-mq:hover .sgm-track{animation-play-state:paused}'
 +'#saga-mq span{font-size:11px;letter-spacing:.19em;text-transform:uppercase;padding:0 24px;font-weight:300;color:#fff}'
 +'#saga-mq span b{font-weight:500}'
@@ -584,12 +584,13 @@ css.textContent=
 +' #saga-mq{padding:10px 0}'
 +' #saga-mq span{font-size:10px;padding:0 16px;letter-spacing:.16em}'
 +' #saga-mq i{font-size:10px}'
-+' #saga-mq .sgm-track{animation-duration:42s}'
++' #saga-mq .sgm-track{animation-duration:50s}'
 +'}'
 +'@media(prefers-reduced-motion:reduce){ #saga-mq .sgm-track{animation:none} }';
 document.head.appendChild(css);
 
 var items=[
+  '<span><b>Nuevo: fotolibros</b> con tapa entelada y grabado</span>',
   '<span><b>30% OFF</b> por transferencia</span>',
   '<span><b>Hasta 12 cuotas</b> sin inter\u00e9s desde $140.000</span>',
   '<span><b>Env\u00edo gratis</b> desde $120.000</span>',
@@ -1024,3 +1025,50 @@ var s=document.createElement('style');s.id='sg-telas';
 s.textContent=Object.keys(T).map(function(k){return '.btn-variant-content[data-name="'+k+'"]{background:'+W+','+T[k]+'!important}'}).join('');
 document.head.appendChild(s);
 })()}catch(e){console.error('saga telas',e)}
+
+/* SAGA franja de fotolibros en las fichas de los demas productos (dic 2026).
+   Va debajo de la descripcion, antes de las resenas. El precio se lee de la ficha del fotolibro. */
+try{(function(){
+var P='/productos/fotolibro-entelado-1omqd/';
+if(!/^\/productos\/[^\/]+\/?$/.test(location.pathname)||/fotolibro/.test(location.pathname))return;
+var IM='https://acdn-us.mitiendanube.com/stores/414/455/products/family-album-with-golden-rabbit-3999d31dd6deb594d117952890851157-1024-1024.webp';
+function precio(el){
+  function pinta(t){if(t){el.textContent='Desde '+t+' por transferencia';el.style.display=''}}
+  var g=null;try{g=sessionStorage.getItem('sgFotoPrecio')}catch(e){}
+  if(g)return pinta(g);
+  fetch(P).then(function(r){return r.ok?r.text():''}).then(function(h){
+    var n=new DOMParser().parseFromString(h,'text/html').getElementById('single-product');
+    var v=n?JSON.parse(n.getAttribute('data-variants')||'[]'):[],m=null;
+    v.forEach(function(x){if(x.price_number>0&&x.price_with_payment_discount_short&&(!m||x.price_number<m.price_number))m=x});
+    if(!m)return;
+    try{sessionStorage.setItem('sgFotoPrecio',m.price_with_payment_discount_short)}catch(e){}
+    pinta(m.price_with_payment_discount_short);
+  }).catch(function(){});
+}
+function poner(){
+  if(document.getElementById('saga-ff'))return;
+  var sp=document.getElementById('single-product');if(!sp)return;
+  var l=document.createElement('link');l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Outfit:wght@400;500&display=swap';
+  document.head.appendChild(l);
+  var s=document.createElement('style');
+  s.textContent='#saga-ff{background:#E9DBD2;color:#2E2B28;font-family:Outfit,sans-serif;margin:32px 0 0}'
+  +'#saga-ff .sff-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}'
+  +'#saga-ff .sff-im{display:block;min-height:380px;background:#DCCBC0 center 60%/cover no-repeat}'
+  +'#saga-ff .sff-tx{padding:48px 56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}'
+  +'#saga-ff h2{font-family:Cormorant Garamond,serif;font-weight:500;font-size:44px;line-height:1.08;color:#2E2B28;margin:0;text-align:left;text-transform:none;letter-spacing:0}'
+  +'#saga-ff h2 em{font-weight:400;font-style:italic}'
+  +'#saga-ff p{font-size:16px;line-height:1.55;margin:0;color:#2E2B28}'
+  +'#saga-ff p.sff-ch{font-size:14px;color:#5A4F49}'
+  +'#saga-ff a.sff-bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 36px;border-radius:24px;background:#313131;color:#fff;font-size:15px;font-weight:500;text-decoration:none;margin-top:4px}'
+  +'#saga-ff a.sff-bt:hover{background:#000}#saga-ff a:focus-visible{outline:2px solid #7B2D3B;outline-offset:3px}'
+  +'@media(max-width:767px){#saga-ff .sff-in{grid-template-columns:1fr}#saga-ff .sff-im{min-height:290px}#saga-ff .sff-tx{padding:28px 24px 32px;gap:14px}#saga-ff h2{font-size:34px}#saga-ff a.sff-bt{width:100%}}';
+  document.head.appendChild(s);
+  var d=document.createElement('section');d.id='saga-ff';d.setAttribute('aria-label','Fotolibros');
+  d.innerHTML='<div class="sff-in"><a class="sff-im" href="'+P+'?desde=ficha" tabindex="-1" aria-hidden="true"></a><div class="sff-tx"><h2>Tambi\u00e9n hacemos <em>fotolibros</em></h2><p>Tus vacaciones, un cumplea\u00f1os, un regalo para una amiga. Vos eleg\u00eds las fotos, nosotros lo armamos.</p><p class="sff-ch">Tapa entelada, con lo que quieras grabado en dorado. <span class="sff-pr" style="display:none"></span></p><a class="sff-bt" href="'+P+'?desde=ficha">Ver fotolibros</a></div></div>';
+  sp.parentNode.insertBefore(d,sp.nextSibling);
+  function carga(){d.querySelector('.sff-im').style.backgroundImage='url("'+IM+'")';precio(d.querySelector('.sff-pr'))}
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();carga()}},{rootMargin:'600px'});o.observe(d)}else carga();
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',poner):poner();
+})()}catch(e){console.error('saga franja fotolibro',e)}
