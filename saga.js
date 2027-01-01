@@ -1117,7 +1117,7 @@ var CSS='@font-face{font-family:"Saga Grabado";src:url("'+BASE+'grande.woff2") f
 +'#sgt .t-co{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#sgt .t-co button{display:grid;justify-items:center;gap:6px;padding:10px 2px 8px;border:1.5px solid #e0d6cf;border-radius:10px;background:#fff;font-size:14px}#sgt .t-co button[aria-pressed=true]{border-color:#313131;font-weight:600}#sgt .t-co button:disabled{opacity:.45}#sgt .t-co i{width:30px;height:30px;border-radius:50%}'
 +'#sgt .t-ok{margin:16px 0 0;padding:12px 14px;background:#F7F2EE;border-radius:8px;font-size:15px;line-height:1.5}#sgt .t-ok b{font-weight:600;letter-spacing:.04em}#sgt .t-ok a{display:inline-flex;align-items:center;min-height:44px;color:#313131;text-decoration:underline;text-underline-offset:3px}'
 +'#sgt button:focus-visible{outline:2px solid #b58a4a;outline-offset:2px}'
-+'@media(max-width:767px){#sgt.typing .t-st{aspect-ratio:1.7}}@media(min-width:768px){#sgt .t-st{position:relative;top:0;margin:0 0 18px;border-radius:8px}}@media(prefers-reduced-motion:reduce){#sgt *{transition:none!important}}';
++'@media(max-width:767px){.sgt-typing .sg-sticky{display:none!important}#sgt.typing .t-st{aspect-ratio:1.7}}@media(min-width:768px){#sgt .t-st{position:relative;top:0;margin:0 0 18px;border-radius:8px}}@media(prefers-reduced-motion:reduce){#sgt *{transition:none!important}}';
 var TOPE={1:18,0:20},NOM=['EMMA','BENJAMÍN','OLIVIA','JUAN & SOFI'];
 function base(){return{n:'',l2:'',two:0,g1:1,g2:0,ic:'conejo'}}
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -1193,8 +1193,8 @@ function run(){
  function zoom(z){near=z;r.classList.toggle('near',z);var b=$('.t-lu');b.setAttribute('aria-pressed',z);b.textContent=z?'Ver el libro entero':'Ver de cerca'}
  r.addEventListener('input',function(e){e.stopPropagation();var i=+e.target.getAttribute('data-l');if(!i)return;escribir(i,e.target.value);if(i===1){clearTimeout(timer);$('.t-bk').hidden=true;if(!s.n){demo='';timer=setTimeout(autodemo,1400)}}draw();guardar()});
  r.addEventListener('change',function(e){e.stopPropagation()});
- r.addEventListener('focusin',function(e){if(e.target.getAttribute('data-l')){r.classList.add('typing');zoom(true)}});
- r.addEventListener('focusout',function(){r.classList.remove('typing')});
+ r.addEventListener('focusin',function(e){if(e.target.getAttribute('data-l')){r.classList.add('typing');document.body.classList.add('sgt-typing');zoom(true)}});
+ r.addEventListener('focusout',function(){r.classList.remove('typing');document.body.classList.remove('sgt-typing')});
  r.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.getAttribute('data-l')){e.preventDefault();e.target.blur()}});
  r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.getAttribute('data-g');
   if(g!==null){var i=+b.parentNode.getAttribute('data-z'),k=(i===1?s.n:s.l2).trim().length;if(+g&&k>18)return aviso(i,'En grande entran hasta 18 y escribiste '+k+'. Acortalo o dejalo en chica.',1);s['g'+i]=+g;aviso(i,cuenta(i))}
@@ -1213,6 +1213,8 @@ function run(){
   e.preventDefault();e.stopImmediatePropagation();aviso(1,'Primero escribí el nombre que va en la tapa.',1);var f=$('[data-l="1"]');f.focus({preventScroll:true});$('.t-st').scrollIntoView({behavior:'smooth',block:'start'})}
  window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#product_form .js-addtocart,#product_form #wallet-buy-now-panel button'))control(e)},true);
  window.addEventListener('submit',function(e){if(e.target===form)control(e)},true);
+ /* boton de la barra fija: agrega el libro disenado (antes solo subia hasta el formulario) */
+ window.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.sg-sticky-btn')))return;e.preventDefault();e.stopImmediatePropagation();var b=form.querySelector('.js-addtocart');if(b)b.click()},true);
  /* la tapa queda fija debajo del encabezado mientras se diseña (celular) */
  function techo(){var b=0;[].forEach.call(document.querySelectorAll('.js-head-main,header,.head-main'),function(h){var p=getComputedStyle(h).position,q=h.getBoundingClientRect();if((p==='fixed'||p==='sticky')&&q.top<=1&&q.height<160)b=Math.max(b,q.bottom)});r.style.setProperty('--sgt-top',Math.round(b)+'px');r.style.scrollMarginTop=Math.round(b)+'px';$('.t-st').style.scrollMarginTop=Math.round(b)+'px'}
  var tk=0;window.addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(function(){tk=0;techo()})},{passive:true});techo();
