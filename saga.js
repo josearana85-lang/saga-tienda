@@ -1193,7 +1193,9 @@ function run(){
  function zoom(z){near=z;r.classList.toggle('near',z);var b=$('.t-lu');b.setAttribute('aria-pressed',z);b.textContent=z?'Ver el libro entero':'Ver de cerca'}
  r.addEventListener('input',function(e){e.stopPropagation();var i=+e.target.getAttribute('data-l');if(!i)return;escribir(i,e.target.value);if(i===1){clearTimeout(timer);$('.t-bk').hidden=true;if(!s.n){demo='';timer=setTimeout(autodemo,1400)}}draw();guardar()});
  r.addEventListener('change',function(e){e.stopPropagation()});
- r.addEventListener('focusin',function(e){if(e.target.getAttribute('data-l')){r.classList.add('typing');document.body.classList.add('sgt-typing');zoom(true)}});
+ /* que la tapa fija nunca tape el campo donde se escribe */
+ function despejar(f){setTimeout(function(){if(document.activeElement!==f)return;var d=f.getBoundingClientRect().top-$('.t-st').getBoundingClientRect().bottom;if(d<56)window.scrollBy({top:d-64,behavior:'smooth'})},480)}
+ r.addEventListener('focusin',function(e){if(e.target.getAttribute('data-l')){r.classList.add('typing');document.body.classList.add('sgt-typing');zoom(true);despejar(e.target)}});
  r.addEventListener('focusout',function(){r.classList.remove('typing');document.body.classList.remove('sgt-typing')});
  r.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.getAttribute('data-l')){e.preventDefault();e.target.blur()}});
  r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.getAttribute('data-g');
@@ -1210,7 +1212,7 @@ function run(){
  /* antes de agregar al carrito (va en window para correr antes que las demas validaciones) */
  function control(e){if(s.n.trim()){if(llevar())return;
    var h=document.createElement('input');h.type='hidden';h.name='properties[Grabado personalizado]';h.value=valor().toLocaleUpperCase('es');form.appendChild(h);return}
-  e.preventDefault();e.stopImmediatePropagation();aviso(1,'Primero escribí el nombre que va en la tapa.',1);var f=$('[data-l="1"]');f.focus({preventScroll:true});$('.t-st').scrollIntoView({behavior:'smooth',block:'start'})}
+  e.preventDefault();e.stopImmediatePropagation();aviso(1,'Primero escribí el nombre que va en la tapa.',1);var f=$('[data-l="1"]');f.focus({preventScroll:true});$('.t-st').scrollIntoView({block:'start'});despejar(f)}
  window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#product_form .js-addtocart,#product_form #wallet-buy-now-panel button'))control(e)},true);
  window.addEventListener('submit',function(e){if(e.target===form)control(e)},true);
  /* boton de la barra fija: agrega el libro disenado (antes solo subia hasta el formulario) */
