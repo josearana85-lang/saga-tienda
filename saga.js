@@ -1318,3 +1318,39 @@ function run(){
 var n=0,iv=setInterval(function(){if(run()||++n>60)clearInterval(iv)},200);
 })()}catch(e){console.error('saga fotolibro',e)}
 /* FIN SAGA FICHA FOTOLIBRO */
+
+/* INICIO SAGA FICHA HOLA MUNDO (ene 2027): la descripcion sale de la columna angosta y pasa a una seccion a todo el ancho,
+   con una foto por etapa. Los textos de las etapas y la ficha tecnica se leen de la descripcion cargada en Tienda Nube. */
+try{(function(){
+if(!window.LS||!LS.product||Number(LS.product.id)!==341919111)return;
+/* foto (comienzo del nombre del archivo en la galeria) y detalle de cada etapa, en orden; segun el interior impreso */
+var ET=[['ab4e9783-2263-4bde','Bebé en camino, la dulce espera y el baby shower. Con el FULL sumás el embarazo mes a mes, como en la foto.'],
+['7ed85dfd-796c-4eb2','La hora, el peso, sus huellas, las primeras visitas y la llegada a casa.'],
+['ee8d717f-3138-42b0','Una página por mes, con su foto, lo que aprendió y una anécdota para guardar.'],
+['d-d236d7e7b2db3b94','También el primer baño, la primera sonrisa y el primer corte de pelo.'],
+['be415a93-0731-4537','El número 1, los festejos, las primeras vacaciones y la primera Navidad.'],
+['1336fa28-2ee0-46dc','Sus cumpleaños, el jardín, el primer dibujo y sus frases.']];
+var css='.sghm-no{display:none!important}#sghm{padding:64px 24px 56px;background:#fff;color:#2E2B28;font-family:Outfit,sans-serif}#sghm .w{max-width:1180px;margin:0 auto}#sghm h2{font-family:Cormorant Garamond,serif;font-weight:400;font-size:42px;line-height:1.1;text-align:center;margin:0 auto 14px;max-width:760px;color:#2E2B28;text-transform:none;letter-spacing:0}#sghm .s{font-size:16px;line-height:1.6;text-align:center;max-width:640px;margin:0 auto 38px;color:#4A4540}'
++'#sghm .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}#sghm figure{margin:0}#sghm img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#F3ECE6}#sghm h3{font-family:Cormorant Garamond,serif;font-weight:500;font-size:25px;line-height:1.2;margin:16px 0 5px;color:#2E2B28;text-transform:none;letter-spacing:0}#sghm figcaption p{font-size:15px;line-height:1.55;margin:0;color:#4A4540}'
++'#sghm .f{margin:60px 0 0;padding:36px 40px;background:#F7F2EE;border-radius:16px}#sghm .f h2{font-size:32px;margin-bottom:22px}#sghm dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:0}#sghm dl>div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-top:1px solid #e2d8d0;font-size:15px;line-height:1.55}#sghm dt{font-weight:500;color:#2E2B28}#sghm dd{margin:0;color:#4A4540}#sghm .c{margin:20px 0 0;padding-top:16px;border-top:1px solid #e2d8d0;font-size:15px;line-height:1.6;color:#4A4540}#sghm .c strong{font-weight:500;color:#2E2B28}'
++'@media(max-width:767px){#sghm{padding:44px 15px 36px}#sghm h2{font-size:32px}#sghm .s{margin-bottom:26px;font-size:15px}#sghm .g{grid-template-columns:1fr 1fr;gap:26px 14px}#sghm h3{font-size:21px;margin-top:11px}#sghm figcaption p{font-size:14px;line-height:1.45}#sghm .f{margin-top:40px;padding:26px 18px}#sghm dl{grid-template-columns:1fr}#sghm dl>div{grid-template-columns:82px 1fr}}';
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function run(){
+ if(document.getElementById('sghm'))return true;
+ var sp=document.getElementById('single-product'),uc=sp&&sp.querySelector('.user-content');if(!uc)return false;
+ /* etapas: los bloques con dos span, numero y nombre */
+ var et=[].filter.call(uc.querySelectorAll('div'),function(d){return d.children.length===2&&/^0\d$/.test(d.children[0].textContent.trim())}).map(function(d){return d.children[1].textContent.trim()});
+ var tb=uc.querySelector('table'),ps=uc.querySelectorAll('p');if(et.length!==ET.length||!tb||ps.length<2)return true;
+ var im=[].map.call(sp.querySelectorAll('.js-product-slide-link'),function(a){return a.getAttribute('href')||''});
+ var fo=ET.map(function(x){return im.filter(function(h){return h.indexOf('/'+x[0])>-1})[0]});if(fo.some(function(x){return!x}))return true;
+ var co=[].filter.call(uc.querySelectorAll('div'),function(d){return/^\s*Cómo se completa/.test(d.textContent)}).pop();
+ var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500&display=swap';document.head.appendChild(l);
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ var s=document.createElement('section');s.id='sghm';s.setAttribute('aria-label','Qué vas a encontrar adentro');
+ s.innerHTML='<div class="w"><h2>'+esc(ps[0].textContent.trim().replace(/\.$/,''))+'</h2><p class="s">'+esc(ps[1].textContent.trim())+'</p><div class="g">'+et.map(function(n,i){return'<figure><img loading="lazy" alt="'+esc(n)+', página del libro Hola Mundo" src="'+fo[i].replace('-1024-1024.webp','-640-0.webp')+'"><figcaption><h3>'+esc(n)+'</h3><p>'+ET[i][1]+'</p></figcaption></figure>'}).join('')+'</div><div class="f"><h2>Ficha técnica</h2><dl>'+[].map.call(tb.rows,function(r){return'<div><dt>'+esc(r.cells[0].textContent.trim())+'</dt><dd>'+r.cells[1].innerHTML.replace(/ style="[^"]*"/g,'')+'</dd></div>'}).join('')+'</dl>'+(co?'<p class="c">'+co.innerHTML.replace(/ style="[^"]*"/g,'')+'</p>':'')+'</div></div>';
+ sp.appendChild(s);
+ uc.classList.add('sghm-no');var h=uc.previousElementSibling;if(h&&/Descripci/.test(h.textContent))h.classList.add('sghm-no');
+ return true}
+var n=0,iv=setInterval(function(){if(run()||++n>60)clearInterval(iv)},200);
+})()}catch(e){console.error('saga ficha hola mundo',e)}
+/* FIN SAGA FICHA HOLA MUNDO */
