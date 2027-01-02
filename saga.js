@@ -1257,3 +1257,62 @@ function run(){
 var n=0,iv=setInterval(function(){if(run()||++n>60)clearInterval(iv)},200);
 })()}catch(e){console.error('saga tapa',e)}
 /* FIN SAGA TAPA EN VIVO */
+
+/* INICIO SAGA FICHA FOTOLIBRO (ene 2027): precio claro, eleccion por cantidad de fotos, confianza junto al boton,
+   columna izquierda sin huecos en computadora y fotos todas cuadradas. Solo en el producto 382673137. */
+try{(function(){
+if(!window.LS||!LS.product||Number(LS.product.id)!==382673137)return;
+var HM='/productos/combo-hola-mundo-edicion-full-1og7j/#revie-5904-reviewsproduct';
+var DET=[['hand-holding-gold-embossed-familia-album','Tapa entelada, con tu grabado en dorado'],['hand-holding-a-linen-photo-album','Cosido y encuadernado a mano'],['fanned-linen-familia-albums','Cuatro colores de tela'],['chatgpt-image-sep-11','Llega en su bolsa de lienzo']];
+var css='body.sgfl .js-swiper-product .js-product-slide-link{padding-bottom:100%!important;height:0!important}body.sgfl .js-swiper-product .js-product-slide-img{object-fit:cover!important;width:100%!important;height:100%!important}body.sgfl .js-swiper-product,body.sgfl .js-swiper-product .swiper-wrapper{height:auto!important}body.sgfl .js-swiper-product .swiper-wrapper{align-items:flex-start}'
++'.sgfl-no{display:none!important}body.sgfl .sg-price,body.sgfl .js-product-payments-container>div,body.sgfl .js-free-shipping-minimum-message{display:none!important}'
++'#sgfp{margin:0 0 6px;color:#313131}#sgfp .a{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}#sgfp .a b{font-family:"Playfair Display",Georgia,serif;font-size:32px;line-height:1.15;font-weight:600;color:#2f6b4c}#sgfp .a span{font-size:14px;color:#2f6b4c;font-weight:600}#sgfp p{margin:8px 0 0;font-size:15px;line-height:1.5}#sgfp p b{font-weight:600}#sgfp .e{color:#2f6b4c;font-weight:600}'
++'#sgfe{margin:0 0 26px;color:#313131}#sgfe h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;margin:0 0 4px;color:#313131;text-transform:none}#sgfe .h{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#6a605a}#sgfe .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#sgfe .f{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
++'#sgfe button{font-family:inherit;text-transform:none;letter-spacing:0;color:#313131;background:#fff;border:1.5px solid #e0d6cf;border-radius:10px;cursor:pointer;margin:0;box-shadow:none}#sgfe button[aria-pressed=true]{border-color:#7B2D3B;box-shadow:0 0 0 1px #7B2D3B;background:#fdf9f7}#sgfe button:focus-visible{outline:2px solid #b58a4a;outline-offset:2px}'
++'#sgfe .g button{display:grid;justify-items:center;gap:1px;padding:10px 2px 9px;line-height:1.3}#sgfe .g b{font-size:21px;font-weight:600}#sgfe .g small{font-size:12px;color:#6a605a}#sgfe .g i{font-style:normal;font-size:13.5px;font-weight:600;color:#2f6b4c;margin-top:3px}'
++'#sgfe .t{margin:20px 0 8px;font-size:15px;font-weight:600}#sgfe .f button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;font-size:15px;text-align:left;line-height:1.3}#sgfe .f small{display:block;font-size:12px;color:#6a605a}#sgfe .f i{flex:none;border:1.5px solid #8a7d75;border-radius:2px;background:#efe7e1}'
++'#sgfc{clear:both;list-style:none;margin:4px 0 22px;padding:16px;background:#F7F2EE;border-radius:10px;display:grid;gap:12px;font-size:14px;line-height:1.45;color:#313131}#sgfc li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin:0}#sgfc svg{width:22px;height:22px;fill:none;stroke:#7B2D3B;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#sgfc b{font-weight:600}#sgfc a{color:#313131;text-decoration:underline;text-underline-offset:3px}'
++'#sgfd{display:none}@media(max-width:767px){#sgfe .g{grid-template-columns:repeat(3,minmax(0,1fr))}}'
++'@media(min-width:768px){#sgfd{display:block;padding:34px 15px 0 0}#sgfd .d{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}#sgfd figure{margin:0}#sgfd img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#efe7e1}#sgfd figcaption{margin-top:9px;font-size:14px;line-height:1.4;color:#313131}#sgfd .x{margin-top:34px}#sgfd .x>*{padding-left:0!important;padding-right:0!important}}';
+function run(){
+ var sp=document.getElementById('single-product'),form=document.getElementById('product_form'),sgt=document.getElementById('sgt');if(!sp||!form||!sgt)return false;if(document.getElementById('sgfe'))return true;
+ var V;try{V=JSON.parse(sp.getAttribute('data-variants'))}catch(e){return true}
+ var S=[].slice.call(form.querySelectorAll('select[name^="variation["]'));
+ function de(re){return S.filter(function(x){return[].some.call(x.options,function(o){return re.test(o.value)})})[0]}
+ var P=de(/p[aá]ginas/i),F=de(/Apaisado/);if(!P||!F)return true;
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('sgfl');
+ function actual(cambio){return V.filter(function(v){return S.every(function(x){var i=x.name.match(/\d+/)[0];return v['option'+i]===(cambio&&x===P?cambio:x.value)})})[0]}
+ function money(n){return'$'+Math.round(n).toLocaleString('es-AR')}
+ /* la mayor cantidad de cuotas sin interes que ofrece la tienda para esa variante */
+ function cuotas(v){var m=null;try{var d=JSON.parse(v.installments_data);Object.keys(d).forEach(function(g){Object.keys(d[g]).forEach(function(n){var c=d[g][n];if(c&&c.without_interests&&+n>1&&(!m||+n>m.n))m={n:+n,v:c.installment_value}})})}catch(e){}return m}
+ function elegir(x,val){if(x.value===val)return;var b=[].filter.call(form.querySelectorAll('.js-insta-variant'),function(e){return e.getAttribute('data-option')===val})[0];if(b)b.click();if(x.value!==val){x.value=val;if(window.jQuery)jQuery(x).trigger('change');else x.dispatchEvent(new Event('change',{bubbles:true}))}}
+ /* precio */
+ var pc=sp.querySelector('.price-container'),pr=document.createElement('div');pr.id='sgfp';if(pc)pc.insertBefore(pr,pc.firstChild);
+ /* fotos y formato */
+ var e=document.createElement('div');e.id='sgfe';
+ e.innerHTML='<h3 id="sgfe-h">¿Cuántas fotos tenés?</h3><p class="h">Es el máximo que entra en cada libro. Precios por transferencia.</p><div class="g" role="group" aria-labelledby="sgfe-h">'+[].map.call(P.options,function(o){var n=o.value.match(/(\d+)[^\d]+(\d+)/);return n?'<button type="button" data-p="'+o.value+'"><small>hasta</small><b>'+n[2]+'</b><small>'+n[1]+' páginas</small><i></i></button>':''}).join('')+'</div><p class="t">El formato</p><div class="f" role="group" aria-label="El formato"><button type="button" data-f="Apaisado"><i style="width:34px;height:24px"></i><span>Apaisado<small>A4, 29,7 x 21 cm</small></span></button><button type="button" data-f="Vertical"><i style="width:24px;height:34px"></i><span>Vertical<small>A4, 21 x 29,7 cm</small></span></button></div>';
+ var vars=form.querySelector('.js-product-variants');vars.parentNode.insertBefore(e,vars);
+ [P,F].forEach(function(x){var g=x.closest('.js-product-variants-group');if(g)g.classList.add('sgfl-no')});
+ function draw(){var v=actual();if(!v)return;var c=cuotas(v);
+  pr.innerHTML='<div class="a"><b>'+v.price_with_payment_discount_short+'</b><span>por transferencia, 30% OFF</span></div><p>o <b>'+v.price_short+'</b>'+(c?' en <b>'+c.n+' cuotas sin interés de '+money(c.v)+'</b>':'')+'</p><p class="e">Envío gratis a todo el país</p>';
+  [].forEach.call(e.querySelectorAll('[data-p]'),function(b){var w=actual(b.getAttribute('data-p'));b.setAttribute('aria-pressed',b.getAttribute('data-p')===P.value);b.querySelector('i').textContent=w?w.price_with_payment_discount_short:''});
+  [].forEach.call(e.querySelectorAll('[data-f]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===F.value)})}
+ e.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;if(b.hasAttribute('data-p'))elegir(P,b.getAttribute('data-p'));else elegir(F,b.getAttribute('data-f'));draw()});
+ form.addEventListener('change',function(){setTimeout(draw,60)});form.addEventListener('click',function(){setTimeout(draw,160)});
+ /* confianza junto al boton */
+ var bt=form.querySelector('.js-addtocart'),fila=bt;while(fila&&fila.parentElement!==form)fila=fila.parentElement;
+ var c=document.createElement('ul');c.id='sgfc';
+ c.innerHTML='<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></svg><span><b>Ves el diseño antes de imprimir.</b> Lo armamos nosotros y se imprime recién cuando lo aprobás.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.500h12v10H2zM14 10h4l3.500 3.500v3H14z"/><circle cx="6.500" cy="18" r="1.800"/><circle cx="17.500" cy="18" r="1.800"/></svg><span><b>Envío gratis</b> a todo el país.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg><span><b>Hecho por Saga.</b> Más de 550 reseñas de nuestro libro Hola Mundo, con 4,9 de promedio. <a href="'+HM+'">Leerlas</a></span></li>';
+ if(fila)fila.parentNode.insertBefore(c,fila.nextSibling);
+ /* computadora: detalles y ficha tecnica debajo de las fotos */
+ var col=sp.querySelector('.col-md-7'),im=[].map.call(sp.querySelectorAll('.js-product-slide-link'),function(a){return a.getAttribute('href')||''});
+ if(col&&matchMedia('(min-width:768px)').matches){var d=document.createElement('div');d.id='sgfd';
+  d.innerHTML='<div class="d">'+DET.map(function(x){var u=im.filter(function(h){return h.indexOf(x[0])>-1})[0];return u?'<figure><img loading="lazy" alt="'+x[1]+'" src="'+u.replace('-1024-1024.webp','-640-0.webp')+'"><figcaption>'+x[1]+'</figcaption></figure>':''}).join('')+'</div><div class="x"></div>';
+  col.appendChild(d);var uc=sp.querySelector('.user-content');var caja=uc;while(caja&&caja.parentElement&&!/(^|\s)col(\s|$)/.test(caja.parentElement.className))caja=caja.parentElement;if(caja&&!caja.contains(form))d.querySelector('.x').appendChild(caja)}
+ /* relacionados: fuera lo que no sirve para un fotolibro */
+ [].forEach.call(document.querySelectorAll('#related-products a[href*="pack-10-hojas"],#related-products a[href*="impresion-"],#related-products a[href*="pack-embarazo"]'),function(a){var s=a.closest('.swiper-slide')||a.closest('.js-item-product');if(s&&s.parentNode)s.parentNode.removeChild(s)});
+ [].forEach.call(document.querySelectorAll('.js-swiper-product,#related-products .swiper-container'),function(x){if(x.swiper&&x.swiper.update)x.swiper.update()});
+ draw();return true}
+var n=0,iv=setInterval(function(){if(run()||++n>60)clearInterval(iv)},200);
+})()}catch(e){console.error('saga fotolibro',e)}
+/* FIN SAGA FICHA FOTOLIBRO */
