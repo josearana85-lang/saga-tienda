@@ -1247,6 +1247,9 @@ function run(){
  var o=null,deLink=false;try{var m=/#tapa=(.+)$/.exec(location.hash);if(m){o=sano(JSON.parse(decodeURIComponent(m[1])));deLink=!!o}}catch(e){}
  if(!o)try{o=sano(JSON.parse(localStorage.getItem(K)))}catch(e){}
  if(o&&o.n){var c0=o.c,v0=o.v;delete o.c;delete o.v;s=o;if(deLink||!/[?&]variant=/.test(location.search)){if(v0)selV.forEach(function(x,i){if(v0[i])elegir(x,v0[i])});if(c0)elegir(sel,c0)}$('.t-bk b').textContent=titular();$('.t-bk').hidden=false;if(deLink)$('.t-bk').lastChild.previousSibling.textContent=', con el diseño que te compartieron.';aviso(1,cuenta(1));aviso(2,cuenta(2))}
+ /* fotolibro: apaisado primero y elegido, salvo que el link o un diseno guardado traigan otro */
+ if(giro){var bo=function(v){return[].filter.call(form.querySelectorAll('.js-insta-variant'),function(e){return e.getAttribute('data-option')===v})[0]},bA=bo('Apaisado'),bV=bo('Vertical');if(bA&&bV&&bA.parentNode===bV.parentNode)bV.parentNode.insertBefore(bA,bV);
+  if(!/[?&]variant=/.test(location.search)&&!(o&&o.n))elegir(giro,'Apaisado')}
  draw();
  var z=0,iv=setInterval(function(){llevar();if(++z>40)clearInterval(iv)},300);
  var F=document.fonts;if(F&&F.load)Promise.all([F.load('35px "Saga Grabado"','A'),F.load('20px "Saga Chica"','2')]).then(function(){s.n?draw():autodemo()},function(){autodemo()});else autodemo();
