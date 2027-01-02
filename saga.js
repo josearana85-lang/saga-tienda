@@ -1296,9 +1296,11 @@ function run(){
  function draw(){var v=actual();if(!v)return;var c=cuotas(v);
   pr.innerHTML='<div class="a"><b>'+v.price_with_payment_discount_short+'</b><span>por transferencia, 30% OFF</span></div><p>o <b>'+v.price_short+'</b>'+(c?' en <b>'+c.n+' cuotas sin interés de '+money(c.v)+'</b>':'')+'</p><p class="e">Envío gratis a todo el país</p>';
   [].forEach.call(e.querySelectorAll('[data-p]'),function(b){var w=actual(b.getAttribute('data-p'));b.setAttribute('aria-pressed',b.getAttribute('data-p')===P.value);b.querySelector('i').textContent=w?w.price_with_payment_discount_short:''});
-  [].forEach.call(e.querySelectorAll('[data-f]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===F.value)})}
+  [].forEach.call(e.querySelectorAll('[data-f]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===F.value)});
+  /* la barra fija quedaba con el precio de la primera variante */
+  var bp=document.querySelector('.sg-sticky-pz'),h=v.price_short+' <span class="tr">'+v.price_with_payment_discount_short+' transf.</span>';if(bp&&bp.getAttribute('data-sgf')!==h+bp.innerHTML){bp.innerHTML=h;bp.setAttribute('data-sgf',h+bp.innerHTML)}}
  e.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;if(b.hasAttribute('data-p'))elegir(P,b.getAttribute('data-p'));else elegir(F,b.getAttribute('data-f'));draw()});
- form.addEventListener('change',function(){setTimeout(draw,60)});form.addEventListener('click',function(){setTimeout(draw,160)});
+ form.addEventListener('change',function(){setTimeout(draw,60)});form.addEventListener('click',function(){setTimeout(draw,160);setTimeout(draw,700)});
  /* confianza junto al boton */
  var bt=form.querySelector('.js-addtocart'),fila=bt;while(fila&&fila.parentElement!==form)fila=fila.parentElement;
  var c=document.createElement('ul');c.id='sgfc';
@@ -1312,7 +1314,7 @@ function run(){
  /* relacionados: fuera lo que no sirve para un fotolibro */
  [].forEach.call(document.querySelectorAll('#related-products a[href*="pack-10-hojas"],#related-products a[href*="impresion-"],#related-products a[href*="pack-embarazo"]'),function(a){var s=a.closest('.swiper-slide')||a.closest('.js-item-product');if(s&&s.parentNode)s.parentNode.removeChild(s)});
  [].forEach.call(document.querySelectorAll('.js-swiper-product,#related-products .swiper-container'),function(x){if(x.swiper&&x.swiper.update)x.swiper.update()});
- draw();return true}
+ draw();setTimeout(draw,1500);setTimeout(draw,4000);return true}
 var n=0,iv=setInterval(function(){if(run()||++n>60)clearInterval(iv)},200);
 })()}catch(e){console.error('saga fotolibro',e)}
 /* FIN SAGA FICHA FOTOLIBRO */
